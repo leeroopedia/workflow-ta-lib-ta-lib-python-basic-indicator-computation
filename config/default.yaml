@@ -1,0 +1,71 @@
+# Default configuration for Basic Indicator Computation workflow
+#
+# This file defines the standard set of indicators to compute.
+# Modify the indicators list or parameters to customize the output.
+
+# Data settings
+data:
+  # Column mapping for CSV files (canonical name -> CSV column name)
+  columns:
+    open: Open
+    high: High
+    low: Low
+    close: Close
+    volume: Volume
+  date_column: Date
+
+# Indicator definitions
+# Each indicator specifies:
+#   name:     Output column name
+#   function: Indicator type (sma, ema, rsi, bbands, macd, atr)
+#   params:   Indicator-specific parameters
+indicators:
+  - name: SMA_20
+    function: sma
+    params:
+      timeperiod: 20
+
+  - name: SMA_50
+    function: sma
+    params:
+      timeperiod: 50
+
+  - name: EMA_12
+    function: ema
+    params:
+      timeperiod: 12
+
+  - name: EMA_26
+    function: ema
+    params:
+      timeperiod: 26
+
+  - name: RSI_14
+    function: rsi
+    params:
+      timeperiod: 14
+
+  - name: BBANDS
+    function: bbands
+    params:
+      timeperiod: 20
+      nbdevup: 2.0
+      nbdevdn: 2.0
+      matype: 0  # 0=SMA, 1=EMA, 2=WMA
+
+  - name: MACD
+    function: macd
+    params:
+      fastperiod: 12
+      slowperiod: 26
+      signalperiod: 9
+
+  - name: ATR_14
+    function: atr
+    params:
+      timeperiod: 14
+
+# Output settings
+output:
+  format: csv       # csv or console
+  include_price: true  # Include close price in output
